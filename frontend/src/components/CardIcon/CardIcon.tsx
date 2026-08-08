@@ -1,20 +1,5 @@
 import { useState } from 'react'
-
-// Screenshot-cropped icons, kept only as a fallback for card_ids missing from
-// the official set in public/cards/ — same deterministic hash-pick as before.
-const fallbackModules = import.meta.glob('../../assets/cardIcons/*.webp', {
-  eager: true,
-  import: 'default',
-}) as Record<string, string>
-const FALLBACK_ICONS = Object.keys(fallbackModules)
-  .sort()
-  .map((key) => fallbackModules[key])
-
-function hashString(value: string): number {
-  let hash = 0
-  for (const char of value) hash = (hash * 31 + char.charCodeAt(0)) >>> 0
-  return hash
-}
+import { IconQuestionMark } from '@tabler/icons-react'
 
 type CardIconProps = {
   cardId: string
@@ -23,12 +8,32 @@ type CardIconProps = {
 
 export default function CardIcon({ cardId, size = 56 }: CardIconProps) {
   const [errored, setErrored] = useState(false)
-  const src = errored ? FALLBACK_ICONS[hashString(cardId) % FALLBACK_ICONS.length] : `/cards/${cardId}.png`
+
+  if (errored) {
+    return (
+      <div
+        title={cardId}
+        style={{
+          display: 'flex',
+          alignItems: 'center',
+          justifyContent: 'center',
+          width: size,
+          height: size,
+          margin: '0 auto',
+          borderRadius: size * 0.18,
+          background: 'var(--mantine-color-dark-6)',
+          border: '1px solid var(--mantine-color-dark-4)',
+        }}
+      >
+        <IconQuestionMark size={size * 0.55} color="var(--mantine-color-dimmed)" />
+      </div>
+    )
+  }
 
   return (
     <img
       key={cardId}
-      src={src}
+      src={`/cards/${cardId}.png`}
       alt={cardId}
       width={size}
       height={size}
