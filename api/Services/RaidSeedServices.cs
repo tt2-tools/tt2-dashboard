@@ -1,4 +1,5 @@
 using System.Net.Http.Headers;
+using System.Text.Json;
 using Microsoft.Extensions.Caching.Memory;
 
 namespace api.Services;
@@ -38,8 +39,21 @@ public class RaidSeedService
         return response;
     }
 
-    public Task<SeedResponse> GetRaidAsync(int tier, int level, CancellationToken ct) =>
-        FetchAsync($"/seed/raids/{tier}/{level}", ct);
+    public async Task<SeedResponse> GetRaidAsync(int tier, int level, CancellationToken ct)
+    {
+        var raids = await GetRaidsAsync(ct);
+        if (raids.StatusCode is < 200 or >= 300)
+            return raids;
+
+        using var doc = JsonDocument.Parse(raids.Body);
+        foreach (var raid in doc.RootElement.EnumerateArray())
+        {
+            if (raid.GetProperty("tier").GetInt32() == tier && raid.GetProperty("level").GetInt32() == level)
+                return new SeedResponse(200, raid.GetRawText(), "application/json");
+        }
+
+        return new SeedResponse(404, "{}", "application/json");
+    }
 
     private async Task<SeedResponse> FetchAsync(string path, CancellationToken ct)
     {
