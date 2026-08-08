@@ -1,0 +1,233 @@
+/* Card Tier Management Styles */
+
+/* Tier Badge Colors */
+.tier-badge.tier-s {
+  background: linear-gradient(135deg, #ff6b6b, #ee5a24);
+  color: white;
+  box-shadow: 0 2px 8px rgba(238, 90, 36, 0.3);
+}
+
+.tier-badge.tier-a {
+  background: linear-gradient(135deg, #ff8e53, #ff6348);
+  color: white;
+  box-shadow: 0 2px 8px rgba(255, 99, 72, 0.3);
+}
+
+.tier-badge.tier-b {
+  background: linear-gradient(135deg, #ffd93d, #f39c12);
+  color: white;
+  box-shadow: 0 2px 8px rgba(243, 156, 18, 0.3);
+}
+
+.tier-badge.tier-c {
+  background: linear-gradient(135deg, #6bcf7f, #27ae60);
+  color: white;
+  box-shadow: 0 2px 8px rgba(39, 174, 96, 0.3);
+}
+
+.tier-badge.tier-d {
+  background: linear-gradient(135deg, #4ecdc4, #16a085);
+  color: white;
+  box-shadow: 0 2px 8px rgba(22, 160, 133, 0.3);
+}
+
+.tier-badge.tier-e {
+  background: linear-gradient(135deg, #45b7d1, #3498db);
+  color: white;
+  box-shadow: 0 2px 8px rgba(52, 152, 219, 0.3);
+}
+
+/* Drop Zone States */
+.drop-zone {
+  transition: all 0.3s ease;
+  position: relative;
+}
+
+.drop-zone.drag-over {
+  border-color: #3498db !important;
+  background-color: rgba(52, 152, 219, 0.1);
+  transform: scale(1.02);
+}
+
+.drop-zone.drag-over::before {
+  content: "Drop here";
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  color: #3498db;
+  font-weight: bold;
+  font-size: 0.875rem;
+  z-index: 1;
+  background: rgba(255, 255, 255, 0.9);
+  padding: 0.25rem 0.5rem;
+  border-radius: 0.25rem;
+}
+
+/* Card Instance Styles */
+.card-instance {
+  transition: all 0.2s ease;
+}
+
+.card-instance:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+}
+
+.card-instance.dragging {
+  opacity: 0.5;
+  transform: rotate(5deg);
+}
+
+.card-instance .delete-instance-btn {
+  opacity: 0;
+  transition: opacity 0.2s ease;
+}
+
+.card-instance:hover .delete-instance-btn {
+  opacity: 1;
+}
+
+/* Card Pool Styles */
+.card-pool-item {
+  transition: all 0.2s ease;
+}
+
+.card-pool-item:hover {
+  transform: translateX(4px);
+}
+
+.card-pool-item.in-tier {
+  opacity: 0.6;
+  background: linear-gradient(90deg, transparent, rgba(52, 152, 219, 0.1));
+}
+
+/* Assignment indicators */
+.assignments-indicator {
+  display: flex;
+  gap: 2px;
+  flex-wrap: wrap;
+}
+
+.assignment-badge {
+  padding: 1px 4px;
+  border-radius: 2px;
+  font-size: 0.625rem;
+  line-height: 1;
+  font-weight: bold;
+}
+
+.assignment-badge.tier-s { background: #ff6b6b; color: white; }
+.assignment-badge.tier-a { background: #ff8e53; color: white; }
+.assignment-badge.tier-b { background: #ffd93d; color: white; }
+.assignment-badge.tier-c { background: #6bcf7f; color: white; }
+.assignment-badge.tier-d { background: #4ecdc4; color: white; }
+.assignment-badge.tier-e { background: #45b7d1; color: white; }
+
+.assignment-badge.optional {
+  border: 1px dashed rgba(255, 255, 255, 0.5);
+}
+
+/* Priority badges */
+.priority-badge {
+  background: rgba(0, 0, 0, 0.1);
+  color: inherit;
+  min-width: 1.5rem;
+  text-align: center;
+}
+
+/* Responsive adjustments */
+@media (max-width: 1279px) {
+  .grid-cols-7 {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  
+  .card-pool-column {
+    grid-column: 1 / -1;
+  }
+}
+
+@media (max-width: 767px) {
+  .grid-cols-7 {
+    grid-template-columns: 1fr;
+  }
+  
+  .tier-column {
+    margin-bottom: 1rem;
+  }
+}
+
+/* Status Messages */
+.status-message {
+  padding: 0.75rem 1rem;
+  border-radius: 0.5rem;
+  color: white;
+  font-weight: 500;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+  animation: slideIn 0.3s ease;
+}
+
+.status-message.success {
+  background: linear-gradient(135deg, #27ae60, #2ecc71);
+}
+
+.status-message.error {
+  background: linear-gradient(135deg, #e74c3c, #c0392b);
+}
+
+.status-message.info {
+  background: linear-gradient(135deg, #3498db, #2980b9);
+}
+
+.status-message.warning {
+  background: linear-gradient(135deg, #f39c12, #e67e22);
+}
+
+@keyframes slideIn {
+  from {
+    transform: translateX(100%);
+    opacity: 0;
+  }
+  to {
+    transform: translateX(0);
+    opacity: 1;
+  }
+}
+
+/* Loading states */
+.loading-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0, 0, 0, 0.5);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 9999;
+}
+
+.loading-spinner {
+  width: 3rem;
+  height: 3rem;
+  border: 3px solid rgba(255, 255, 255, 0.3);
+  border-top: 3px solid #3498db;
+  border-radius: 50%;
+  animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+
+/* Unsaved changes indicator */
+.changes-indicator {
+  animation: pulse 2s infinite;
+}
+
+@keyframes pulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.5; }
+}

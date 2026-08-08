@@ -1,4 +1,4 @@
-import { AppShell, NavLink, Avatar, Stack, Divider, Text } from '@mantine/core'
+import { Box, Text } from '@mantine/core'
 import { Outlet, Link, useLocation } from 'react-router-dom'
 import { IconHome, IconCards, IconSword, IconUsers } from '@tabler/icons-react'
 
@@ -13,34 +13,37 @@ export default function AppLayout() {
   const location = useLocation()
 
   return (
-    <AppShell navbar={{ width: 220, breakpoint: 'sm' }} padding="lg">
-      <AppShell.Navbar p="md">
-        <AppShell.Section>
-          <Text size="xs" fw={700} c="dimmed" tt="uppercase" mb="sm">
-            TT2 Dashboard
+    <Box style={{ minHeight: '100vh', display: 'flex' }}>
+      <nav className="floating-nav">
+        <Box className="floating-nav__brand">
+          <Text ff="Teko, sans-serif" fw={600} fz={26} lh={1} c="ember.5">
+            TT2
           </Text>
-        </AppShell.Section>
+          <Text className="nav-label" size="xs" fw={700} c="dimmed" tt="uppercase" style={{ letterSpacing: 1.5 }}>
+            Dashboard
+          </Text>
+        </Box>
 
-        <AppShell.Section grow>
-          <Stack gap={4}>
-            {NAV_ITEMS.map(({ to, label, icon: Icon }) => (
-              <NavLink
+        <Box className="floating-nav__items">
+          {NAV_ITEMS.map(({ to, label, icon: Icon }) => {
+            const active = location.pathname.startsWith(to)
+            return (
+              <Link
                 key={to}
-                component={Link}
                 to={to}
-                label={label}
-                leftSection={<Icon size={18} stroke={1.5} />}
-                active={location.pathname.startsWith(to)}
-                style={{ borderRadius: 'var(--mantine-radius-sm)' }}
-              />
-            ))}
-          </Stack>
-        </AppShell.Section>
-      </AppShell.Navbar>
+                className={`floating-nav__item${active ? ' floating-nav__item--active' : ''}`}
+              >
+                <Icon size={18} stroke={1.5} className="floating-nav__icon" />
+                <span className="nav-label">{label}</span>
+              </Link>
+            )
+          })}
+        </Box>
+      </nav>
 
-      <AppShell.Main>
+      <Box component="main" className="ambient-ember" style={{ flex: 1, padding: 'var(--mantine-spacing-lg)', paddingLeft: 112 }}>
         <Outlet />
-      </AppShell.Main>
-    </AppShell>
+      </Box>
+    </Box>
   )
 }

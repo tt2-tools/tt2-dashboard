@@ -73,7 +73,7 @@ cp .env.example .env
 docker compose up --build
 ```
 
-The frontend is served by Vite (dev) or the `api` container (prod) and the REST API is available at `http://localhost:5000`.  
+The frontend is served by Vite (dev) or the `api` container (prod) and the REST API is available at `http://localhost:5050`.  
 Adminer (database UI) is available at `http://localhost:8080`.
 
 ### Environment variables
