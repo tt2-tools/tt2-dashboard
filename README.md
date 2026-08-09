@@ -73,7 +73,7 @@ cp .env.example .env
 docker compose up --build
 ```
 
-The frontend is served by Vite (dev) or the `api` container (prod) and the REST API is available at `http://localhost:5000`.  
+The frontend is served by Vite (dev) or the `api` container (prod) and the REST API is available at `http://localhost:5050`.  
 Adminer (database UI) is available at `http://localhost:8080`.
 
 ### Environment variables
@@ -85,6 +85,7 @@ Adminer (database UI) is available at `http://localhost:8080`.
 | `DB_NAME` | PostgreSQL database name |
 | `API_APP_TOKEN` | TT2 public API token |
 | `DISCORD_TOKEN_READ_SEED_FILE` | Discord bot token *(optional)* |
+| `CORS_ALLOWED_ORIGIN` | Origin allowed to call the API (CORS). Defaults to `http://localhost:5173` *(optional)* |
 
 ---
 
