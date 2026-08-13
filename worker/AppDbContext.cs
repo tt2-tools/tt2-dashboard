@@ -12,6 +12,8 @@ public class AppDbContext(DbContextOptions<AppDbContext> options) : DbContext(op
     public DbSet<Raid> Raids => Set<Raid>();
     public DbSet<Attack> Attacks => Set<Attack>();
     public DbSet<PlayerCardLevel> PlayerCardLevels => Set<PlayerCardLevel>();
+    public DbSet<User> Users => Set<User>();
+    public DbSet<UserTt2Token> UserTt2Tokens => Set<UserTt2Token>();
 
     protected override void OnModelCreating(ModelBuilder modelBuilder)
     {
@@ -80,6 +82,23 @@ public class AppDbContext(DbContextOptions<AppDbContext> options) : DbContext(op
             e.HasOne(p => p.Player)
              .WithMany()
              .HasForeignKey(p => p.PlayerCode);
+        });
+
+        modelBuilder.Entity<User>(e =>
+        {
+            e.HasKey(u => u.Id);
+            e.Property(u => u.CreatedAt).HasDefaultValueSql("NOW()");
+            e.HasIndex(u => u.DiscordId).IsUnique();
+        });
+
+        modelBuilder.Entity<UserTt2Token>(e =>
+        {
+            e.HasKey(t => t.Id);
+            e.Property(t => t.CreatedAt).HasDefaultValueSql("NOW()");
+            e.HasOne(t => t.User)
+             .WithMany(u => u.Tt2Tokens)
+             .HasForeignKey(t => t.UserId)
+             .OnDelete(DeleteBehavior.Cascade);
         });
     }
 }

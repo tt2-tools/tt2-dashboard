@@ -14,6 +14,7 @@ The long-term goal is to bring all community-built tools for TT2 into one place 
 - **Card browser** — browse all available cards grouped by type
 - **Live stream** — SSE endpoint pushes events to connected dashboard clients in real time
 - **Discord bot** — watches a Discord channel for seed file uploads
+- **Account login** — sign in with Discord and store your own personal TT2 API token on your account
 
 ---
 
@@ -57,6 +58,7 @@ Infrastructure: **PostgreSQL 18** + **Redis**
 - [Docker](https://docs.docker.com/get-docker/) and Docker Compose
 - A TT2 public API token (`API_APP_TOKEN`)
 - *(Optional)* A Discord bot token for the seed file bot
+- A Discord Application for account login — create one at the [Discord Developer Portal](https://discord.com/developers/applications), add an OAuth2 redirect matching `DISCORD_REDIRECT_URI` (e.g. `http://localhost:5050/auth/discord/callback` for local dev), and copy its Client ID/Secret into `.env`
 
 ### Setup
 
@@ -86,6 +88,9 @@ Adminer (database UI) is available at `http://localhost:8080`.
 | `API_APP_TOKEN` | TT2 public API token |
 | `DISCORD_TOKEN_READ_SEED_FILE` | Discord bot token *(optional)* |
 | `CORS_ALLOWED_ORIGIN` | Origin allowed to call the API (CORS). Defaults to `http://localhost:5173` *(optional)* |
+| `DISCORD_CLIENT_ID` | Client ID of the Discord Application used for account login |
+| `DISCORD_CLIENT_SECRET` | Client secret of the Discord Application used for account login |
+| `DISCORD_REDIRECT_URI` | OAuth2 redirect URI registered on the Discord Application, e.g. `http://localhost:5050/auth/discord/callback` |
 
 ---
 

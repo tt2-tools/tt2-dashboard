@@ -84,6 +84,14 @@ services:
       SEEDAPI__BASEURL: ${SEED_API_BASE_URL}
       SEEDAPI__TOKEN: ${SEED_API_TOKEN}
       CORS__ALLOWEDORIGINS__0: ${CORS_ALLOWED_ORIGIN:-http://localhost:5173}
+      CORS__ALLOWEDORIGINS__1: http://localhost:5174
+      FRONTEND__BASEURL: ${FRONTEND_BASE_URL:-http://localhost:5174}
+      DISCORD__CLIENTID: ${DISCORD_CLIENT_ID}
+      DISCORD__CLIENTSECRET: ${DISCORD_CLIENT_SECRET}
+      DISCORD__REDIRECTURI: ${DISCORD_REDIRECT_URI}
+      DATAPROTECTION__KEYSPATH: /keys
+    volumes:
+      - "dataprotection-keys:/keys"
 
 networks:
   backend:
@@ -92,3 +100,4 @@ networks:
 
 volumes:
   postgres-data:
+  dataprotection-keys:

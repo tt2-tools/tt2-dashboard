@@ -1,5 +1,6 @@
 using api.Endpoints;
 using api.Services;
+using Microsoft.AspNetCore.DataProtection;
 using Npgsql;
 using StackExchange.Redis;
 
@@ -12,8 +13,16 @@ builder.Services.AddCors(options =>
         policy.WithOrigins(builder.Configuration.GetSection("Cors:AllowedOrigins").Get<string[]>()
                 ?? ["http://localhost:5173"])
             .AllowAnyHeader()
-            .AllowAnyMethod());
+            .AllowAnyMethod()
+            .AllowCredentials());
 });
+
+builder.Services.AddDataProtection()
+    .SetApplicationName("tt2-api")
+    .PersistKeysToFileSystem(new DirectoryInfo(
+        builder.Configuration["DataProtection:KeysPath"] ?? Path.Combine(AppContext.BaseDirectory, "keys")));
+
+builder.Services.AddHttpClient<DiscordOAuthService>();
 
 builder.Services.AddSingleton<IConnectionMultiplexer>(_ =>
     ConnectionMultiplexer.Connect($"{builder.Configuration["Redis:Host"]}:6379"));
@@ -36,5 +45,7 @@ app.MapRaidEndpoints();
 app.MapPlayerEndpoints();
 app.MapSseEndpoints();
 app.MapRaidSeedEndpoints();
+app.MapAuthEndpoints();
+app.MapAccountEndpoints();
 
 app.Run();

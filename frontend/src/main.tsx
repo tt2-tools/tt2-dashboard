@@ -8,6 +8,8 @@ import '@mantine/notifications/styles.css'
 import '@mantine/charts/styles.css'
 import './index.css'
 import App from './App.tsx'
+import { AuthProvider } from './context/AuthContext'
+import { AccountProvider } from './context/AccountContext'
 
 const theme = createTheme({
   primaryColor: 'ember',
@@ -41,7 +43,11 @@ createRoot(document.getElementById('root')!).render(
     <BrowserRouter>
       <MantineProvider theme={theme} defaultColorScheme="dark">
         <Notifications position="top-right" />
-        <App />
+        <AuthProvider>
+          <AccountProvider>
+            <App />
+          </AccountProvider>
+        </AuthProvider>
       </MantineProvider>
     </BrowserRouter>
   </StrictMode>,
