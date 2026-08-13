@@ -1,9 +1,12 @@
-import { useState } from 'react'
-import { Box, Button, Group, Loader, SimpleGrid, Stack, Text, TextInput, Title } from '@mantine/core'
-import { IconCopy, IconRefresh, IconSearch, IconX } from '@tabler/icons-react'
+import { useEffect, useState } from 'react'
+import { Box, Button, Group, Loader, SimpleGrid, Stack, Text, Title } from '@mantine/core'
+import { IconCopy, IconRefresh } from '@tabler/icons-react'
+import { Link } from 'react-router-dom'
 import { notifications } from '@mantine/notifications'
 import CardIcon from '../components/CardIcon/CardIcon'
 import { getPlayer } from '../api/players'
+import { useAccount } from '../context/AccountContext'
+import { useAuth } from '../context/AuthContext'
 import { CARD_CATALOG } from '../data/cardCatalog'
 import type { PlayerCard, PlayerDetail } from '../types/api'
 
@@ -16,13 +19,13 @@ function withFullCatalog(cards: PlayerCard[]): PlayerCard[] {
 }
 
 export default function CardListPage() {
-  const [playerCode, setPlayerCode] = useState('')
+  const { user } = useAuth()
+  const { myClans, selectedPlayerCode } = useAccount()
   const [player, setPlayer] = useState<PlayerDetail | null>(null)
   const [status, setStatus] = useState<'idle' | 'loading' | 'error'>('idle')
   const [error, setError] = useState('')
 
   const loadPlayer = async (code: string) => {
-    if (!code) return
     setStatus('loading')
     setError('')
     try {
@@ -35,17 +38,16 @@ export default function CardListPage() {
     }
   }
 
+  // Card menu follows the account selected in the top bar.
+  useEffect(() => {
+    if (!selectedPlayerCode) return
+    loadPlayer(selectedPlayerCode)
+  }, [selectedPlayerCode])
+
   const copyCardData = () => {
     if (!player) return
     navigator.clipboard.writeText(JSON.stringify(player.cards, null, 2))
     notifications.show({ message: 'Card data copied as JSON', color: 'ember' })
-  }
-
-  const clearPlayer = () => {
-    setPlayer(null)
-    setPlayerCode('')
-    setStatus('idle')
-    setError('')
   }
 
   return (
@@ -58,81 +60,78 @@ export default function CardListPage() {
           Cards
         </Title>
         <Text size="sm" c="dimmed">
-          Enter a player code to see their card levels
+          Card levels for the account selected in the top bar
         </Text>
       </Box>
 
-      <Group style={{ alignSelf: 'flex-start' }}>
-        <TextInput
-          placeholder="Player code"
-          value={playerCode}
-          onChange={(e) => setPlayerCode(e.currentTarget.value)}
-          onKeyDown={(e) => e.key === 'Enter' && loadPlayer(playerCode.trim())}
-          leftSection={<IconSearch size={16} />}
-          w={280}
-        />
-      </Group>
+      {!user || myClans.length === 0 ? (
+        <Stack gap="md" align="center" mt="xl" ta="center">
+          <Text size="sm" c="dimmed">
+            {user ? "Add a TT2 API token on your account page and it'll sync automatically." : 'Sign in and add a TT2 API token to see your cards.'}
+          </Text>
+          <Button component={Link} to="/account" color="ember">
+            Go to account
+          </Button>
+        </Stack>
+      ) : (
+        <>
+          {status === 'loading' && <Loader color="ember" />}
+          {status === 'error' && <Text c="red.4">{error}</Text>}
 
-      {status === 'loading' && <Loader color="ember" />}
-      {status === 'error' && <Text c="red.4">{error}</Text>}
+          {player && (
+            <Box className="card-menu" style={{ width: '100%', maxWidth: 960 }}>
+              <Title order={3} ff="Teko, sans-serif" fw={600} fz={30} ta="center" mb="md">
+                {player.player.name}
+              </Title>
 
-      {player && (
-        <Box className="card-menu" style={{ width: '100%', maxWidth: 960 }}>
-          <Title order={3} ff="Teko, sans-serif" fw={600} fz={30} ta="center" mb="md">
-            {player.player.name}
-          </Title>
+              <Box className="card-menu__well">
+                <Stack gap="md">
+                  <Group justify="flex-end">
+                    <Text size="sm" c="dimmed">
+                      {player.cards.length} / {CARD_CATALOG.length} cards
+                    </Text>
+                  </Group>
 
-          <Box className="card-menu__well">
-            <Stack gap="md">
-              <Group justify="flex-end">
-                <Text size="sm" c="dimmed">
-                  {player.cards.length} / {CARD_CATALOG.length} cards
-                </Text>
+                  <SimpleGrid cols={{ base: 3, xs: 4, sm: 5, md: 6 }} spacing={12}>
+                    {withFullCatalog(player.cards).map((card) => (
+                      <div
+                        key={card.card_id}
+                        className={`card-tile${card.level === 0 ? ' card-tile--empty' : ''}`}
+                        title={card.card_id}
+                      >
+                        <div className="card-tile__icon">
+                          <CardIcon cardId={card.card_id} size={32} />
+                        </div>
+                        <div className="card-tile__level">{card.level}</div>
+                      </div>
+                    ))}
+                  </SimpleGrid>
+                </Stack>
+              </Box>
+
+              <Group gap="xs" mt="lg">
+                <Button
+                  variant="light"
+                  color="ember"
+                  size="xs"
+                  leftSection={<IconRefresh size={14} />}
+                  onClick={() => loadPlayer(player.player.player_code)}
+                >
+                  Refresh
+                </Button>
+                <Button
+                  variant="light"
+                  color="ember"
+                  size="xs"
+                  leftSection={<IconCopy size={14} />}
+                  onClick={copyCardData}
+                >
+                  Copy JSON
+                </Button>
               </Group>
-
-              <SimpleGrid cols={{ base: 3, xs: 4, sm: 5, md: 6 }} spacing={12}>
-                {withFullCatalog(player.cards).map((card) => (
-                  <div
-                    key={card.card_id}
-                    className={`card-tile${card.level === 0 ? ' card-tile--empty' : ''}`}
-                    title={card.card_id}
-                  >
-                    <div className="card-tile__icon">
-                      <CardIcon cardId={card.card_id} size={32} />
-                    </div>
-                    <div className="card-tile__level">{card.level}</div>
-                  </div>
-                ))}
-              </SimpleGrid>
-            </Stack>
-          </Box>
-
-          <Group justify="space-between" mt="lg">
-            <Group gap="xs">
-              <Button
-                variant="light"
-                color="ember"
-                size="xs"
-                leftSection={<IconRefresh size={14} />}
-                onClick={() => loadPlayer(player.player.player_code)}
-              >
-                Refresh
-              </Button>
-              <Button
-                variant="light"
-                color="ember"
-                size="xs"
-                leftSection={<IconCopy size={14} />}
-                onClick={copyCardData}
-              >
-                Copy JSON
-              </Button>
-            </Group>
-            <Button color="ember" leftSection={<IconX size={16} />} onClick={clearPlayer}>
-              Clear
-            </Button>
-          </Group>
-        </Box>
+            </Box>
+          )}
+        </>
       )}
     </Stack>
   )

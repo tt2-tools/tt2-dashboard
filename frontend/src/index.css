@@ -8,6 +8,7 @@ body,
   height: 100%;
   margin: 0;
   padding: 0;
+  overflow: hidden;
 }
 
 body {
@@ -163,6 +164,42 @@ body {
 
 .nav-label {
   opacity: 0;
+}
+
+/* Top bar — account switcher + login/account, kept separate from the icon
+   rail since a real Select needs room the collapsed rail can't spare. Sits in
+   normal flow (not fixed) so it reserves real space and can never overlap
+   page content, unlike an overlay would on pages with their own top-right
+   controls (e.g. the Raid Statement tier/level selects). */
+.floating-topbar {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 12px;
+  background: linear-gradient(165deg, var(--mantine-color-dark-6) 0%, var(--mantine-color-dark-8) 100%);
+  border: 1px solid var(--mantine-color-dark-4);
+  border-radius: 16px;
+  box-shadow: 0 12px 32px -12px rgba(0, 0, 0, 0.6);
+}
+
+.floating-topbar__account {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 10px;
+  border-radius: 10px;
+  color: var(--mantine-color-dark-1);
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.floating-topbar__account:hover {
+  background: var(--mantine-color-dark-5);
+}
+
+.floating-topbar__account--active {
+  background: rgba(255, 90, 31, 0.12);
+  color: var(--mantine-color-ember-3);
 }
 
 .floating-nav:hover .nav-label {

@@ -38,3 +38,10 @@ export interface PlayerDetail {
   cards: PlayerCard[]
   attacks: Attack[]
 }
+
+export interface MyClan {
+  clan_code: string
+  clan_name: string | null
+  player_code: string
+  player_name: string
+}

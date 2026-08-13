@@ -4,6 +4,7 @@ import HomePage from './pages/HomePage'
 import CardListPage from './pages/CardListPage'
 import RaidStatementPage from './pages/RaidStatementPage'
 import ClanPage from './pages/ClanPage'
+import AccountPage from './pages/AccountPage'
 
 export default function App() {
   return (
@@ -14,6 +15,7 @@ export default function App() {
         <Route path="cards" element={<CardListPage />} />
         <Route path="raids" element={<RaidStatementPage />} />
         <Route path="clan" element={<ClanPage />} />
+        <Route path="account" element={<AccountPage />} />
       </Route>
     </Routes>
   )

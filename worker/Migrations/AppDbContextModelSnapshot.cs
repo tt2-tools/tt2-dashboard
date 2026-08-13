@@ -92,6 +92,10 @@ namespace worker.Migrations
                         .HasColumnName("created_at")
                         .HasDefaultValueSql("NOW()");
 
+                    b.Property<string>("Name")
+                        .HasColumnType("text")
+                        .HasColumnName("name");
+
                     b.HasKey("ClanCode")
                         .HasName("pk_clans");
 
@@ -260,6 +264,78 @@ namespace worker.Migrations
                     b.ToTable("events", (string)null);
                 });
 
+            modelBuilder.Entity("worker.Entities.User", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("uuid")
+                        .HasColumnName("id");
+
+                    b.Property<string>("AvatarUrl")
+                        .HasColumnType("text")
+                        .HasColumnName("avatar_url");
+
+                    b.Property<DateTime>("CreatedAt")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("timestamp without time zone")
+                        .HasColumnName("created_at")
+                        .HasDefaultValueSql("NOW()");
+
+                    b.Property<string>("DiscordId")
+                        .IsRequired()
+                        .HasColumnType("text")
+                        .HasColumnName("discord_id");
+
+                    b.Property<string>("DiscordUsername")
+                        .IsRequired()
+                        .HasColumnType("text")
+                        .HasColumnName("discord_username");
+
+                    b.HasKey("Id")
+                        .HasName("pk_users");
+
+                    b.HasIndex("DiscordId")
+                        .IsUnique()
+                        .HasDatabaseName("ix_users_discord_id");
+
+                    b.ToTable("users", (string)null);
+                });
+
+            modelBuilder.Entity("worker.Entities.UserTt2Token", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("uuid")
+                        .HasColumnName("id");
+
+                    b.Property<DateTime>("CreatedAt")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("timestamp without time zone")
+                        .HasColumnName("created_at")
+                        .HasDefaultValueSql("NOW()");
+
+                    b.Property<string>("PlayerCode")
+                        .HasColumnType("text")
+                        .HasColumnName("player_code");
+
+                    b.Property<string>("TokenEncrypted")
+                        .IsRequired()
+                        .HasColumnType("text")
+                        .HasColumnName("token_encrypted");
+
+                    b.Property<Guid>("UserId")
+                        .HasColumnType("uuid")
+                        .HasColumnName("user_id");
+
+                    b.HasKey("Id")
+                        .HasName("pk_user_tt2tokens");
+
+                    b.HasIndex("UserId")
+                        .HasDatabaseName("ix_user_tt2tokens_user_id");
+
+                    b.ToTable("user_tt2tokens", (string)null);
+                });
+
             modelBuilder.Entity("worker.Entities.Attack", b =>
                 {
                     b.HasOne("worker.Entities.Player", "Player")
@@ -336,6 +412,18 @@ namespace worker.Migrations
                     b.Navigation("Clan");
                 });
 
+            modelBuilder.Entity("worker.Entities.UserTt2Token", b =>
+                {
+                    b.HasOne("worker.Entities.User", "User")
+                        .WithMany("Tt2Tokens")
+                        .HasForeignKey("UserId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired()
+                        .HasConstraintName("fk_user_tt2tokens_users_user_id");
+
+                    b.Navigation("User");
+                });
+
             modelBuilder.Entity("worker.Entities.Clan", b =>
                 {
                     b.Navigation("MoraleTransactions");
@@ -351,6 +439,11 @@ namespace worker.Migrations
             modelBuilder.Entity("worker.Entities.Raid", b =>
                 {
                     b.Navigation("Attacks");
+                });
+
+            modelBuilder.Entity("worker.Entities.User", b =>
+                {
+                    b.Navigation("Tt2Tokens");
                 });
 #pragma warning restore 612, 618
         }

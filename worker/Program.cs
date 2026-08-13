@@ -22,6 +22,7 @@ builder.Services.AddSingleton<IEventHandler, DefaultEventHandler>(sp => sp.GetRe
 builder.Services.AddSingleton<IEventHandler, MoraleHandler>();
 builder.Services.AddSingleton<IEventHandler, StartAttackHandler>();
 builder.Services.AddSingleton<IEventHandler, AttackHandler>();
+builder.Services.AddSingleton<IEventHandler, PlayerDataHandler>();
 
 builder.Services.AddSingleton<EventDispatcher>();
 builder.Services.AddHostedService<Worker>();
